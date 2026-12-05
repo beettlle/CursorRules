@@ -1,0 +1,88 @@
+AGENTS.md
+  s_74a2a22f92d462::t_c572858ecb1b9f 128-129
+.cursor/rules/swift-6-brutal-audit.mdc
+  s_74a2a22f92d462::t_01b271b914d978 35
+  s_74a2a22f92d462::t_e23c58a72fbbf9 24-27
+RULE_COMPOSITION.md
+  s_74a2a22f92d462::t_75bc51d6b15cd1 7-8,11-17,21,25
+.cursor/rules/javascript-3-development-standards-continued.mdc
+  s_74a2a22f92d462::t_9ad528fc71e910 230-231
+.cursor/rules/general-llm-anti-patterns-07-09.mdc
+  s_74a2a22f92d462::t_1c63ae1f46de5a 3
+  s_74a2a22f92d462::t_356ad716b01138 76,78,80-84,86
+  s_74a2a22f92d462::t_1e55d5227f3d7a 2
+.cursor/rules/python-3-development-standards-continued.mdc
+  s_74a2a22f92d462::t_515af43169d27b 11-13
+  s_74a2a22f92d462::t_f1880ef3390249 233
+.cursor/rules/go-1-21-development-standards-continued.mdc
+  s_74a2a22f92d462::t_f6998b1556fc33 13,15
+.cursor/rules/general-llm-anti-patterns-04-06.mdc
+  s_74a2a22f92d462::t_0960272b0cf08a 2-3
+.cursor/rules/general-llm-anti-patterns.mdc
+  s_74a2a22f92d462::t_a5d9c192323b98 2-3
+.cursor/rules/general-llm-anti-patterns-10-12.mdc
+  s_74a2a22f92d462::t_c33ba0381ccae2 2-3
+.cursor/rules/critical-rules-quick-reference.mdc
+  s_74a2a22f92d462::t_bd1965b4e003f0 12-15
+  s_74a2a22f92d462::t_74d1c607bc13eb 181
+  s_74a2a22f92d462::t_bd7453997a346d 174-177,179,182
+  s_74a2a22f92d462::t_8005d794c89bfb 178
+  s_74a2a22f92d462::t_3e28ff9fe05c89 180
+.cursor/rules/go-1-21-brutal-audit.mdc
+  s_74a2a22f92d462::t_8aec969627a6d7 19-22
+  s_74a2a22f92d462::t_712ec660196a6c 30
+.cursor/rules/swift-5-9-brutal-audit.mdc
+  s_74a2a22f92d462::t_80889fc0b910fb 25-28
+  s_74a2a22f92d462::t_4994ca50dd976d 36
+.cursor/rules/python-3-brutal-audit.mdc
+  s_74a2a22f92d462::t_f02f15cde8ef21 19-22
+  s_74a2a22f92d462::t_c6301d40168250 30
+.cursor/rules/audit-workflow.mdc
+  s_74a2a22f92d462::t_e0f418f101e520 75,88
+  s_74a2a22f92d462::t_c65fe69f505484 69-70
+  s_74a2a22f92d462::t_78383e84692e26 95,97-98
+.cursor/rules/rust-brutal-audit.mdc
+  s_74a2a22f92d462::t_79d2fc5914f197 28
+  s_74a2a22f92d462::t_1712a832a47e07 17-20
+.cursor/rules/rust-development-standards.mdc
+  s_74a2a22f92d462::t_24e58dcab58203 272,274
+  s_74a2a22f92d462::t_5a2446b48df656 260,262
+.cursor/rules/javascript-3-brutal-audit.mdc
+  s_74a2a22f92d462::t_4e48c56c1d674a 19-22
+  s_74a2a22f92d462::t_2d6ffb4147f2fb 30
+.cursor/rules/engineering-philosophy.mdc
+  s_74a2a22f92d462::t_87638f7fc90704 133-151
+CONTRIBUTING.md
+  s_74a2a22f92d462::t_d61b0e2241ceca 278-283
+  s_74a2a22f92d462::t_7b4611710ee44b 29
+  s_74a2a22f92d462::t_ebc2cce5a19daf 17
+  s_74a2a22f92d462::t_c7b3a75a1e9b64 259-277,284
+  s_74a2a22f92d462::t_14d940fcac9bbd 232
+README.md
+  s_74a2a22f92d462::t_77ca3cbb1c8595 417
+  s_74a2a22f92d462::t_2934b061429b08 209-218
+  s_74a2a22f92d462::t_e130d87dd0a8e4 306
+  s_74a2a22f92d462::t_6a675c2c0a34e9 157-158
+.cursor/rules/javascript-3-development-standards.mdc
+  s_74a2a22f92d462::t_a95d3936994121 57,59
+  s_74a2a22f92d462::t_5ec30918dd59bf 83,85
+.cursor/rules/java-brutal-audit.mdc
+  s_74a2a22f92d462::t_429e8a18e513fe 30
+  s_74a2a22f92d462::t_b6705ac4f8b8da 19-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "65abd85678c92a5a49ea1165ec4362a1536eb750",
+  "prompts": {},
+  "sessions": {
+    "s_74a2a22f92d462": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2e3e66ba-508d-4cde-990a-4429a6647bbe",
+        "model": "default"
+      },
+      "human_author": "Cesar Delgado <beettlle@gmail.com>"
+    }
+  }
+}
