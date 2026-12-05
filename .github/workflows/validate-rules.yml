@@ -13,3 +13,6 @@ jobs:
 
       - name: Validate .mdc rules and cross-references
         run: python3 scripts/validate-rules.py
+
+      - name: Run validator and eval helper tests
+        run: python3 -m unittest discover -s scripts -p "test_*.py" -v
