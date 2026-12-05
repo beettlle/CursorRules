@@ -154,6 +154,8 @@ Produce an AGENTS.md with:
    - PR/commit instructions (title format, pre-merge checks)
 
 5. **Phase Verification**: When to run brutal audits (reference the appropriate audit file per language)
+
+6. **Rule-to-Enforcement Table**: Map each project-specific rule to its mechanical check (Type / Lint / Test / CI) or mark it `judgment call` (see `engineering-philosophy.mdc` § 1.7)
 ```
 
 ### Tool-Specific Setup
@@ -204,6 +206,16 @@ alwaysApply: true
 ## Project Conventions
 
 [Your project-specific rules here]
+
+## Rule-to-Enforcement Map
+
+Keep prose only for judgment calls and operational policy that types, linters, or tests cannot catch:
+
+| Rule | Mechanical Check (Type / Lint / Test / CI) | Notes or Judgment Call |
+|---|---|---|
+| Formatting & imports | Formatter / linter in CI (e.g. `ruff`, `prettier`, `gofmt`) | Linter-preferred fallback only |
+| State invariants | Domain type / schema + unit tests | Fail at compile time or test time |
+| Layer boundaries & PR scope | Architecture review | `judgment call` (not fully lintable) |
 ```
 
 ## Obsidian Vault Projects
@@ -291,7 +303,7 @@ Use CursorRules to **author** spine-compatible packets, **operate** pi-spine bat
 
 ## Core Principles (Universal)
 
-The `general-llm-anti-patterns` pack (four always-on `.mdc` files, Categories 0–12) is language-agnostic and enforces:
+The `general-llm-anti-patterns` pack (four on-demand `.mdc` files loaded intelligently or read explicitly via `critical-rules-quick-reference.mdc` and audits, Categories 0–12) is language-agnostic and enforces:
 
 - **Zero-Hallucination Policy**: Verify every API call; no "imaginary" libraries.
 - **No Ghost Layers**: Services must add value, not just pass calls through.
@@ -402,7 +414,7 @@ The repository includes on-demand brutal audit workflows for comprehensive archi
 - **JavaScript/TypeScript**: `.cursor/rules/javascript-3-brutal-audit.mdc` - Comprehensive audit for JS/TS projects (modern ES, tooling, testing)
 - **Rust**: `.cursor/rules/rust-brutal-audit.mdc` - Comprehensive audit for Rust (edition 2021/2024) projects (error handling, ownership, concurrency, testing)
 
-These audits are designed to run after phase completion to ensure code quality and architectural compliance. They complement the always-on rules by providing deep, milestone-based validation.
+These audits are designed to run after phase completion to ensure code quality and architectural compliance. They complement the always-on quick reference by reading all four `general-llm-anti-patterns*.mdc` pack parts alongside language standards for deep, milestone-based validation.
 
 **Usage:** Mention "run the audit", "check for anti-patterns", or "verify phase completion" to invoke the appropriate audit workflow.
 
