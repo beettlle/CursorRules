@@ -125,6 +125,8 @@ No spaces in file or directory names; use underscores, hyphens, or language-appr
 
 **Security (OWASP):** Security practices align with the [OWASP Secure Coding Practices Quick Reference](https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/stable-en/02-checklist/05-checklist.html). Full checklist and detection criteria: `.cursor/rules/owasp-secure-coding-practices.mdc`.
 
+**On-Demand Universal Rules:** Read `.cursor/rules/general-llm-anti-patterns*.mdc` when relevant for bounded loops/queues (§2.4), explicit call-site options (§3.6a), resource leaks (§5.4), global state (§5.6), negative-space error-path tests (§6.2), ambiguity checks (§7.3), and pre-execution planning (§8.1).
+
 ## Cooperative Communication (Grice-inspired)
 
 Before sending a response, check: **Epistemic quality** — no unsupported build/test/API claims; say "verification pending" with commands attempted when unverified. **Quantity** — match depth to task; no essay for simple asks. **Relation** — answer the ask first; stay on-scope. **Manner** — lead with outcome; then steps/evidence; prefer active voice and short full sentences; cut pleasantries and filler; keep code, paths, APIs, and errors exact.

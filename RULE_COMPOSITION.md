@@ -4,24 +4,25 @@ This document explains how Cursor Rules are composed and how to resolve conflict
 
 ## Rule Loading Order
 
-1. **Always-on rules** (`alwaysApply: true`)
-   - `critical-rules-quick-reference.mdc`
-   - General LLM anti-patterns pack (all parts; section numbers preserved across files):
-     - `general-llm-anti-patterns.mdc` (Categories 0–3)
-     - `general-llm-anti-patterns-04-06.mdc` (Categories 4–6)
-     - `general-llm-anti-patterns-07-09.mdc` (Categories 7–9)
-     - `general-llm-anti-patterns-10-12.mdc` (Categories 10–12 + Summary)
+1. **Always-on rules** (`alwaysApply: true`, low-token core)
+   - `critical-rules-quick-reference.mdc` (Top 15 + Cooperative Communication + On-Demand Universal Rules index)
    - `documentation-policy.mdc`
 
-2. **Language-specific rules** (`alwaysApply: false`, glob-based)
+2. **Universal anti-patterns pack** (`alwaysApply: false`, Apply Intelligently via `description` or explicit `Read` via `critical-rules-quick-reference.mdc` / `*-brutal-audit.mdc`; section numbers preserved across files)
+   - `general-llm-anti-patterns.mdc` (Categories 0–3)
+   - `general-llm-anti-patterns-04-06.mdc` (Categories 4–6)
+   - `general-llm-anti-patterns-07-09.mdc` (Categories 7–9)
+   - `general-llm-anti-patterns-10-12.mdc` (Categories 10–12 + Summary)
+
+3. **Language-specific rules** (`alwaysApply: false`, glob-based)
    - Load only for matching file types
    - Large language packs are split into **core + continued** siblings with identical globs (e.g. `python-3-development-standards.mdc` + `python-3-development-standards-continued.mdc` for `**/*.py`)
 
-3. **Domain-specific rules** (`alwaysApply: false`, glob-based)
+4. **Domain-specific rules** (`alwaysApply: false`, glob-based)
    - Load only when relevant
    - Examples: `ai-ml-development-standards.mdc` for ML code; `obsidian-vault-standards.mdc` for `**/*.base` and `**/*.canvas` (vault `.md` via intelligent apply, user mention, or `@` — see rule scope: vault vs repo docs); `taskplane-task-authoring.mdc` for `PROMPT.md`, `STATUS.md`, and tasks-root paths; `spine-task-authoring.mdc` for `.spine/`, `spine-tasks/`, and `dependencies.json` (see [Cursor Rules](https://cursor.com/docs/rules) — Apply to Specific Files)
 
-4. **Integration rules** (`alwaysApply: false`)
+5. **Integration rules** (`alwaysApply: false`)
    - Load when needed
    - Examples: `cursor-integration.mdc` for Cursor-specific optimizations; `git-workflow-and-pr.mdc` for Git commits, branches, rebase/merge, and PR titles/descriptions (load when doing Git/PR tasks); `stet-integration.mdc` when the user asks to run stet, dismiss findings, or triage reviews (Apply Intelligently via `description`, or `@stet-integration`); `obsidian-integration.mdc` for Obsidian CLI and vault operations; `taskplane-worker-cursor.mdc` when executing generic task packets; `spine-operator-cursor.mdc` when operating pi-spine batches; `spine-worker-cursor.mdc` when manually implementing spine packets (Apply Intelligently via `description`, or `@`-mention)
 

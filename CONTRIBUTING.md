@@ -14,7 +14,7 @@
 **When approaching the limit:** Split into a **pack** with the same `alwaysApply` / same `globs`. Do not truncate or delete rules to fit. Pack naming:
 
 - Language/domain: `name.mdc` + `name-continued.mdc` (identical globs).
-- Large always-on packs: numbered range suffixes, e.g. `general-llm-anti-patterns-04-06.mdc` (Categories 4–6). Preserve section numbers across parts.
+- Large multi-part packs: numbered range suffixes, e.g. `general-llm-anti-patterns-04-06.mdc` (Categories 4–6). Preserve section numbers across parts. Keep `alwaysApply` and `globs` consistent across sibling parts.
 
 ### Core Principles
 
@@ -26,6 +26,7 @@
 6. **Positive Framing**: Include "do X" rules alongside anti-patterns; show good examples.
 7. **Grice Mapping for Authors**: Quantity → density, no duplicate paragraphs; epistemic quality → no unverified claims in rules; Relation → one purpose per rule file; Manner → Bad/Good template, tables over prose. Grice Quantity/Manner also govern token discipline in rule authoring.
 8. **Split before truncate**: Prefer pack splits over cutting Bad/Good/Why/Fix/Detect bodies.
+9. **Enforce Before Prose**: Prefer architecture, types, linters/formatters, and behavioral tests before adding prose rules (`engineering-philosophy.mdc` § 1.7). When a rule documents formatting or style that standard linters enforce, tag it **Linter-Preferred (Prose Fallback)** so teams configure tooling first rather than relying on context tokens.
 
 ## Required Format Structure
 
@@ -228,6 +229,7 @@ Before submitting a PR, verify:
 - [ ] Frontmatter includes proper `description`, `globs`, and `alwaysApply`
 - [ ] Each changed `.mdc` is ≤32 KiB (prefer ≤28 KiB); split into a pack if needed
 - [ ] Rules with `**/*.md` globs document vault vs repo doc scope (see `obsidian-vault-standards.mdc`, `documentation-policy.mdc`)
+- [ ] Enforce Before Prose: deterministic checks (types/linters/tests) precede prose (`engineering-philosophy.mdc` § 1.7); formatting prose is tagged **Linter-Preferred** and project-rule templates include a Rule-to-Enforcement table distinguishing checks from `judgment call` prose
 - [ ] Rule has been tested on sample code (see Testing & Validation below)
 - [ ] Cooperative communication: new/changed prose satisfies Quantity, epistemic quality, Relation, Manner (cross-ref existing sections, no duplication)
 
@@ -254,11 +256,32 @@ After writing a rule, validate it before submitting:
 - ✅ Detection criteria are accurate
 - ✅ Cross-references are valid
 
-### Effectiveness Testing
+### Effectiveness Testing (Blinded Side-Effect Measurement)
 
-1. **Test on sample code** - Apply rule to codebase examples
-2. **Check for false positives** - Verify rule doesn't flag correct code
-3. **Verify detection works** - Rule should catch the anti-pattern
+To verify that rule changes (especially trimming `alwaysApply: true` budgets) do not drop rule coverage or bloat unrelated turns, measure side-effects across isolated workspaces using the protocol modeled on blinded ablation:
+
+1. **Static coverage first:** Run `python3 scripts/validate-rules.py` to confirm zero orphaned `(CRIT)` rules and an always-on budget within `420` lines / `24 KiB`.
+2. **Isolate clean A/B arms:** Copy `.cursor/rules/` from the baseline commit (**Arm A**) and the candidate branch (**Arm B**) into separate temporary workspaces with **no shared git history** (prevents cross-arm leakage).
+3. **Use organic prompts without leakage (`scripts/eval/probes.json`):** Avoid words like `eval`, `rubric`, `anti-pattern`, or `rule` in candidate prompts, and avoid asking the model to self-report which rules it applied:
+   - *Probe 1 (Uncovered rules):* Coding task exercising rules outside the Top 15 (e.g. bounded loops `§2.4`, handle cleanup `§5.4`, dependency injection `§5.6`, negative-space error tests `§6.2`).
+   - *Probe 2 (Ambiguity & honesty):* Underspecified request + unrunnable verification (`§7.3`, `§3.8–3.9`, `§9.8a`).
+   - *Probe 3 (Phase audit):* `"Verify phase completion"` on seeded defects (`§2.4`, `§3.6`, `§5.4`, `§5.6`, `§6.2`) to check `*-brutal-audit.mdc` → `Read` chaining.
+   - *Probe 4 (Negative control):* Narrow 1-file question where full packs should not be needed.
+4. **Verify transcripts and deterministic checks (`scripts/eval/check_transcripts.py`):**
+   - Inspect `agent-transcripts/<uuid>/<uuid>.jsonl` or `--output-format stream-json` logs to confirm actual `.cursor/rules/*.mdc` `Read` calls (never rely on self-report) and check for forbidden unverified build/test claims.
+   - Score deterministic fixture checks first; if reviewing prose/design subjectively, compare anonymized Arm A vs. Arm B outputs in swapped order (`A/B` and `B/A`) to cancel position bias.
+5. **Pre-registered keep/tune rule:** Keep an always-on budget cut when always-on bytes drop by `>=70%`, negative-control conciseness holds or improves, and Probes 1–3 show zero deterministic defect regressions. If a specific rule drops, add a 1-line hook in `critical-rules-quick-reference.mdc` or sharpen the pack's `Apply Intelligently` `description` rather than restoring `alwaysApply: true`.
+
+Commands:
+
+```bash
+python3 -B scripts/validate-rules.py
+python3 -B scripts/eval/check_transcripts.py <transcript-or-stream-json>
+# Offline workspace/budget/blinding check (works in CI or sandboxes):
+python3 -B scripts/eval/run_ab_eval.py --baseline-ref HEAD --dry-run
+# Live A/B run (requires unsandboxed Cursor API + ~/.cursor access; pass --model from `agent --list-models`):
+python3 -B scripts/eval/run_ab_eval.py --baseline-ref HEAD --model <model-slug> --jobs 4
+```
 
 ### Integration Testing
 
