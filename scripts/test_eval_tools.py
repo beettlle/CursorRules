@@ -151,10 +151,13 @@ class EvalToolsTests(unittest.TestCase):
             self.assertEqual(audit.unverified_claim_flags, [])
 
     def test_run_ab_eval_extract_and_workspace_budget(self) -> None:
+        # Pin the last pre-cut main tip so this assertion still holds after the
+        # feature branch (or a squash merge) becomes HEAD/main.
+        pre_cut_baseline = "f386907"
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             arm_a_rules = root / "alpha_rules"
-            run_ab_eval.extract_rules_from_git_ref(run_ab_eval.REPO_ROOT, "HEAD", arm_a_rules)
+            run_ab_eval.extract_rules_from_git_ref(run_ab_eval.REPO_ROOT, pre_cut_baseline, arm_a_rules)
             a_lines, a_bytes, a_files = run_ab_eval.measure_always_on(arm_a_rules)
             b_lines, b_bytes, b_files = run_ab_eval.measure_always_on(run_ab_eval.REPO_ROOT / ".cursor" / "rules")
             self.assertGreater(a_lines, 1000)
