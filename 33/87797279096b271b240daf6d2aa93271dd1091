@@ -1,0 +1,19 @@
+scripts/test_eval_tools.py
+  s_74a2a22f92d462::t_e061d18f65c5f3 154-156,160
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3387797279096b271b240daf6d2aa93271dd1091",
+  "prompts": {},
+  "sessions": {
+    "s_74a2a22f92d462": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2e3e66ba-508d-4cde-990a-4429a6647bbe",
+        "model": "default"
+      },
+      "human_author": "Cesar Delgado <beettlle@gmail.com>"
+    }
+  }
+}
